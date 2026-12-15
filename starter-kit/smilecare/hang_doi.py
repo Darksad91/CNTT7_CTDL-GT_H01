@@ -56,15 +56,26 @@ class LinkedQueue:
         self.head = self.head.next
         if self.head is None:
             self.tail = None
-            self._size -= 1
+        self._size -= 1
         return value
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
-        return self.size
+        return self._size
 
     def roi_hang(self, value):
-        """PHA 2 (Mục 4.6). Bệnh nhân có mã hồ sơ value rời hàng: bỏ node đầu tiên có giá trị value.
-        Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        truoc = None              # node liền trước current
+        current = self.head
+        while current is not None:
+            if current.value == value:
+                if truoc is None:             # bỏ node đầu hàng
+                    self.head = current.next
+                else:                         # bỏ node ở giữa hoặc cuối
+                    truoc.next = current.next
+                if current is self.tail:      # bỏ node cuối (kể cả bệnh nhân duy nhất)
+                    self.tail = truoc         # lùi về node liền trước, hoặc None nếu hàng hết
+                self._size -= 1
+                return True
+            truoc = current
+            current = current.next
+        return False
